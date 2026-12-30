@@ -42,9 +42,9 @@
                 {% for record in results %}
                 <tr>
                     <td style="vertical-align: middle;">
-                        <button class="btn btn-link btn-sm toggle-subs" type="button" data-toggle="collapse" data-target="#subs{{ record.guid }}" aria-expanded="false" aria-controls="subs{{ record.guid }}" data-record-id="{{ record.identifier }}">
-                            <i class="glyphicon glyphicon-chevron-right"></i>
-                        </button>
+                        <a class="toggle-subs" data-toggle="collapse" data-target="#subs{{ record.guid }}" aria-expanded="false" aria-controls="subs{{ record.guid }}" data-record-id="{{ record.identifier }}">
+                            <span class="expand-caret glyphicon glyphicon-menu-down"></span>
+                        </a>
                     </td>
                     <td style="vertical-align: middle;">{{ record.identifier }}</td>
                     <td style="vertical-align: middle;">{{ record.date }}</td>
@@ -94,8 +94,6 @@
 {{ super() }}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize collapse buttons with rotating chevrons
-    initCollapseButtons();
     
     // Handle AJAX loading of record sheet payments
     $('.toggle-subs').on('click', function() {

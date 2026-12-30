@@ -379,6 +379,9 @@ td.legend-desc {
 .expand-caret {
   transition: transform 0.3s ease-in-out;
 }
+a[data-toggle="collapse"] {
+  cursor: pointer;
+}
 a[aria-expanded='false'] > .expand-caret {
   transform: rotate(-90deg);
 }

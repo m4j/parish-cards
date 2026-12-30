@@ -1,0 +1,56 @@
+{% if payments_member.payments %}
+{% set collapse_id = 'collapsePayments' ~ payments_member.guid.hex %}
+<div class="panel panel-default">
+    <div class="panel-heading" role="tab" id="heading{{ collapse_id }}">
+        <h4 class="panel-title">
+            <a class="collapse-link" data-toggle="collapse" href="#{{ collapse_id }}" aria-expanded="false">
+                <span class="expand-caret glyphicon glyphicon-menu-down"></span>
+            Payments
+            </a>
+        </h4>
+    </div>
+    <div id="{{ collapse_id }}" class="panel-collapse collapse" role="tabpanel">
+        <div class="panel-body">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Payor</th>
+                        <th>Description</th>
+                        <th>Method</th>
+                        <th class="right">Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for payment in payments_member.payments_ordered_by_date() %}
+                    <tr>
+                        <td style="vertical-align: middle;">{{ payment.date }}</td>
+                        <td style="vertical-align: middle;">{{ payment.payor }}</td>
+                        <td style="vertical-align: middle;">{{ payment.description() }}</td>
+                        <td style="vertical-align: middle;">{{ payment.method }} {{ payment.identifier or '' }}</td>
+                        <td class="right" style="vertical-align: middle;">{{ payment.amount }}</td>
+                        <td style="vertical-align: middle;">
+                            <div class="dropdown payment-actions-menu">
+                                <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Payment actions">
+                                    <span class="glyphicon glyphicon-option-vertical" aria-hidden="true"></span>
+                                    <span class="sr-only">Payment actions</span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-right">
+                                    <li>
+                                        <a href="{{ url_for('payment.edit_payment', guid=payment.payment.guid.hex, redirect=redirect_url) }}" title="Edit Payment">edit</a>
+                                    </li>
+                                    <li>
+                                        <a href="{{ url_for('payment.repeat_payment', guid=payment.payment.guid.hex, redirect=redirect_url) }}" title="Repeat Payment">repeat</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
