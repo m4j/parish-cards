@@ -39,12 +39,20 @@
                 <td style="vertical-align: middle;">{{ payment.method }} {{ payment.identifier or '' }}</td>
                 <td class="right" style="vertical-align: middle;">{{ payment.amount }}</td>
                 <td style="vertical-align: middle;">
-                    <a href="{{ url_for('.edit_payment', guid=payment.payment.guid.hex, next=parameters.next) }}" class="btn btn-sm btn-default" title="Edit Payment">
-                        <span class="glyphicon glyphicon-edit"></span>
-                    </a>
-                    <a href="{{ url_for('.repeat_payment', guid=payment.payment.guid.hex, next=parameters.next) }}" class="btn btn-sm btn-default" title="Repeat Payment">
-                        <span class="glyphicon glyphicon-repeat"></span>
-                    </a>
+                    <div class="dropdown payment-actions-menu">
+                        <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Payment actions">
+                            <span class="glyphicon glyphicon-option-vertical" aria-hidden="true"></span>
+                            <span class="sr-only">Payment actions</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-right">
+                            <li>
+                                <a href="{{ url_for('.edit_payment', guid=payment.payment.guid.hex, next=parameters.next) }}" title="Edit Payment">edit</a>
+                            </li>
+                            <li>
+                                <a href="{{ url_for('.repeat_payment', guid=payment.payment.guid.hex, next=parameters.next) }}" title="Repeat Payment">repeat</a>
+                            </li>
+                        </ul>
+                    </div>
                 </td>
             </tr>
         {% endfor %}

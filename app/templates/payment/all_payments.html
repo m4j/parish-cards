@@ -35,21 +35,29 @@
                 {% for payment in payments %}
                 <tr>
                     <td style="vertical-align: middle;">
-                        <button class="btn btn-link btn-sm toggle-subs" type="button" data-toggle="collapse" data-target="#subs{{ payment.guid.hex }}" aria-expanded="false" aria-controls="subs{{ payment.guid.hex }}" data-payment-id="{{ payment.guid.hex }}">
-                            <i class="glyphicon glyphicon-chevron-right"></i>
-                        </button>
+                        <a class="toggle-subs" data-toggle="collapse" data-target="#subs{{ payment.guid.hex }}" aria-expanded="false" aria-controls="subs{{ payment.guid.hex }}" data-payment-id="{{ payment.guid.hex }}">
+                            <span class="expand-caret glyphicon glyphicon-menu-down"></span>
+                        </a>
                     </td>
                     <td style="vertical-align: middle;">{{ payment.date }}</td>
                     <td style="vertical-align: middle;">{{ payment.payor }}</td>
                     <td style="vertical-align: middle;">{{ payment.method }} {{ payment.identifier or '' }}</td>
                     <td class="text-right" style="vertical-align: middle;">{{ payment.amount }}</td>
                     <td class="hidden-print" style="vertical-align: middle;">
-                        <a href="{{ url_for('.edit_payment', guid=payment.guid.hex, next='all') }}" class="btn btn-sm btn-default" title="Edit Payment">
-                            <i class="glyphicon glyphicon-edit"></i>
-                        </a>
-                        <a href="{{ url_for('.repeat_payment', guid=payment.guid.hex, next='all') }}" class="btn btn-sm btn-default" title="Repeat Payment">
-                            <i class="glyphicon glyphicon-repeat"></i>
-                        </a>
+                        <div class="dropdown payment-actions-menu">
+                            <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Payment actions">
+                                <span class="glyphicon glyphicon-option-vertical" aria-hidden="true"></span>
+                                <span class="sr-only">Payment actions</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-right">
+                                <li>
+                                    <a href="{{ url_for('.edit_payment', guid=payment.guid.hex, next='all') }}" title="Edit Payment">edit</a>
+                                </li>
+                                <li>
+                                    <a href="{{ url_for('.repeat_payment', guid=payment.guid.hex, next='all') }}" title="Repeat Payment">repeat</a>
+                                </li>
+                            </ul>
+                        </div>
                     </td>
                 </tr>
                 <tr style="padding: 0;">
@@ -84,8 +92,6 @@
 {{ super() }}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize collapse buttons with rotating chevrons
-    initCollapseButtons();
     
     // Handle AJAX loading of payment subs
     $('.toggle-subs').on('click', function() {

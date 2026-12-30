@@ -374,3 +374,37 @@
 td.legend-desc {
   padding-left: 10px;
 }
+
+/* Expand/collapse caret/up/down */
+.expand-caret {
+  transition: transform 0.3s ease-in-out;
+}
+a[aria-expanded='false'] > .expand-caret {
+  transform: rotate(-90deg);
+}
+.collapse-link:focus {
+  outline: none;
+  box-shadow: none;
+  border: none;
+}
+a.collapse-link {
+  text-decoration: none;
+}
+
+/* Row actions menu */
+.payment-actions-menu .dropdown-toggle {
+  padding: 0 6px;
+  color: #337ab7;
+  line-height: 1;
+}
+.payment-actions-menu .dropdown-toggle:hover,
+.payment-actions-menu .dropdown-toggle:focus {
+  color: #23527c;
+  text-decoration: none;
+}
+.payment-actions-menu .dropdown-menu {
+  min-width: 100px;
+}
+.table-responsive:has(.dropdown.open) {
+  overflow: visible;
+}

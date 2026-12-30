@@ -50,12 +50,20 @@
                     <td style="vertical-align: middle;">{{ record.date }}</td>
                     <td style="vertical-align: middle;">{{ record.description or '' }}</td>
                     <td style="vertical-align: middle;">
-                        <a href="{{ url_for('.edit_record_sheet', record_id=record.identifier) }}" class="btn btn-sm btn-default" title="Edit Record Sheet">
-                            <span class="glyphicon glyphicon-edit"></span>
-                        </a>
-                        <a href="#" class="btn btn-sm btn-default print-record-sheet" title="Print Record Sheet" data-record-id="{{ record.identifier }}">
-                            <span class="glyphicon glyphicon-print"></span>
-                        </a>
+                        <div class="dropdown payment-actions-menu">
+                            <button type="button" class="btn btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Record sheet actions">
+                                <span class="glyphicon glyphicon-option-vertical" aria-hidden="true"></span>
+                                <span class="sr-only">Record sheet actions</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-right">
+                                <li>
+                                    <a href="{{ url_for('.edit_record_sheet', record_id=record.identifier) }}" title="Edit Record Sheet">edit</a>
+                                </li>
+                                <li>
+                                    <a href="#" class="print-record-sheet" title="Print Record Sheet" data-record-id="{{ record.identifier }}">print</a>
+                                </li>
+                            </ul>
+                        </div>
                     </td>
                 </tr>
                 <tr style="padding: 0;">
