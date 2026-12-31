@@ -17,6 +17,7 @@
         {{ spouse.format_html_card() | safe }}
     </div>
     {% set payments_member = spouse %}
+    {% set expand_payments = 'no' %}
     {% include "_member_payments.html" %}
 {% endif %}
 

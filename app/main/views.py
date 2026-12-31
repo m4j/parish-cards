@@ -56,6 +56,7 @@ def _directory(redirect_url, member_url, entity, template, edit_url):
 
 @main.route('/member/<guid>')
 def member(guid):
+    expand_payments = 'yes' if request.args.get('expand_payments', 'no') == 'yes' else 'no'
     entity = m.Member.find_by_guid(guid)
     if not entity:
         abort(404)
@@ -67,16 +68,19 @@ def member(guid):
     return render_template('member.html',
         member=entity,
         spouse=spouse,
-        redirect_url=url_for('.member', guid=guid))
+        expand_payments=expand_payments,
+        redirect='.member')
 
 @main.route('/book/<guid>')
 def book(guid):
+    expand_payments = 'yes' if request.args.get('expand_payments', 'no') == 'yes' else 'no'
     entity = p.Member.find_by_guid(guid)
     if not entity:
         abort(404)
     return render_template('member.html',
         member=entity,
-        redirect_url=url_for('.book', guid=guid))
+        expand_payments=expand_payments,
+        redirect_url=url_for('.book', guid=guid, expand_payments='yes'))
 
 @main.route('/book/edit', methods=['GET', 'POST'])
 @main.route('/book/edit/<guid>', methods=['GET', 'POST'])

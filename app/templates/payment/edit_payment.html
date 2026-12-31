@@ -33,6 +33,19 @@
 .datepicker {
     z-index: 1051 !important;
 }
+.datepicker-months {
+    width: 260px;
+}
+.datepicker-months table {
+    width: 100%;
+}
+.datepicker-months .datepicker-switch {
+    width: 210px;
+}
+.datepicker-months td span.month {
+    white-space: nowrap;
+    font-size: 12px;
+}
 .selectize-control {
     width: 100%;
 }
@@ -291,11 +304,20 @@ function initializeDatePickers() {
         orientation: 'bottom auto'
     });
 
+    // Month labels with numbers, e.g. 1-JAN, 2-FEB
+    if (!$.fn.datepicker.dates['en-num']) {
+        $.fn.datepicker.dates['en-num'] = $.extend({}, $.fn.datepicker.dates['en'], {
+            monthsShort: ['01 JAN', '02 FEB', '03 MAR', '04 APR', '05 MAY', '06 JUN',
+                          '07 JUL', '08 AUG', '09 SEP', '10 OCT', '11 NOV', '12 DEC']
+        });
+    }
+
     // Month/Year pickers for paid_from and paid_through
     $('input[name$="-paid_from"], input[name$="-paid_through"]').datepicker({
         format: 'yyyy-mm',
         viewMode: 'months',
         minViewMode: 'months',
+        language: 'en-num',
         autoclose: true,
         todayHighlight: true,
         orientation: 'bottom auto'

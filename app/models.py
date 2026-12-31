@@ -959,6 +959,7 @@ def find_all_payments(fragment=None):
         search_term = f'%{fragment.lower()}%'
         search_conditions = [
             db.or_(
+                Payment.comment.like(search_term),
                 PaymentSubDues.payor.like(search_term),
                 PaymentSubDues.date.like(search_term),
                 PaymentSubDues.method.like(search_term),

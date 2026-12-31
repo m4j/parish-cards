@@ -10,8 +10,8 @@ from collections import namedtuple
 
 DISTANT_PAST = '1970-01'
 DISTANT_FUTURE = '9999-12'
-FIRST_FROM = '2022-01'
-LAST_THRU = '2027-12'
+FIRST_FROM = '2023-01'
+LAST_THRU = '2028-12'
 MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 MONTH_NUMBERS = ['01','02','03','04','05','06','07','08','09','10','11','12']
 MONTHS_DICT = { number : MONTHS[int(number)-1] for number in MONTH_NUMBERS }
@@ -83,6 +83,9 @@ class AbstractMember(ABC):
 
     def payments_ordered_by_date(self):
         return sorted(self.payments, key=lambda p: p.date, reverse=True)
+    
+    def payments_ordered_by_range(self):
+        return sorted(self.payments, key=lambda p: (p.paid_from, p.paid_through), reverse=True)
 
     @abstractmethod
     def format_card(self):
